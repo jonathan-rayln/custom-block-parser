@@ -1,0 +1,80 @@
+#!/usr/bin/env php
+<?php
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use App\Console\CliUI;
+use App\Application\GeneratePlannerCommand;
+
+$ui = new CliUI();
+
+/**
+ * --------------------
+ * PARSE ARGUMENTS
+ * --------------------
+ */
+$args = $argv;
+array_shift($args); // remove script name
+
+$flags = [
+        'help' => false,
+        'no_confirm' => false,
+        'output' => null,
+        'input' => null,
+];
+
+foreach ($args as $arg) {
+    if ($arg === '-h' || $arg === '--help') {
+        $flags['help'] = true;
+    } elseif ($arg === '--no-confirm') {
+        $flags['no_confirm'] = true;
+    } elseif (str_starts_with($arg, '--output=')) {
+        $flags['output'] = substr($arg, 9);
+    } elseif ($flags['input'] === null) {
+        $flags['input'] = $arg;
+    }
+}
+
+/**
+ * --------------------
+ * HELP
+ * --------------------
+ */
+if ($flags['help']) {
+    $ui->help();
+    exit(0);
+}
+
+$ui->header('Target Custom Block Planner Generator');
+
+/**
+ * --------------------
+ * INPUT / OUTPUT
+ * --------------------
+ */
+$defaultInput = $flags['input'] ?? '';
+$inputFile = $ui->promptForFile($defaultInput);
+
+$outputFile = $flags['output']
+        ?? basename($inputFile, '.csv') . '.xlsx';
+
+$ui->info("Output file: \033[33m$outputFile\033[39m");
+
+/**
+ * --------------------
+ * CONFIRMATION
+ * --------------------
+ */
+if (!$flags['no_confirm']) {
+    $ui->confirmOrAbort('Continue [yes]?');
+}
+
+/**
+ * --------------------
+ * RUN
+ * --------------------
+ */
+$command = new GeneratePlannerCommand($ui);
+$command->run($inputFile, $outputFile);
+
+$ui->success("✓ Done! Output file: $outputFile");

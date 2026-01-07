@@ -1,0 +1,22 @@
+{
+    "name": "michaelmorales/tgt-cb-parser",
+    "description": "Parses .csv output for Target custom blocks into a Custom Block Planner worksheet for Excel.",
+    "type": "library",
+    "version": "1.0.0",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.4",
+        "phpoffice/phpspreadsheet": "^5.3",
+        "ext-readline": "*"
+    },
+    "authors": [
+        {
+            "name": "Michael Morales",
+            "email": "michael.morales@target.com"
+        }
+    ]
+}
