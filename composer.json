@@ -4,6 +4,9 @@
     "type": "library",
     "version": "1.0.0",
     "autoload": {
+        "files": [
+            "App/Support/helpers.php"
+        ],
         "psr-4": {
             "App\\": "src/",
             "CustomBlockParser\\": "App/"
