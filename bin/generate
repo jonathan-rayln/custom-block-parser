@@ -5,6 +5,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Console\CliUI;
 use App\Application\GeneratePlannerCommand;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 $ui = new CliUI();
 
@@ -75,6 +76,8 @@ if (!$flags['no_confirm']) {
  * --------------------
  */
 $command = new GeneratePlannerCommand($ui);
-$command->run($inputFile, $outputFile);
+$spreadsheet = $command->generate($inputFile);
+
+(new Xlsx($spreadsheet))->save($outputFile);
 
 $ui->success("✓ Done! Output file: $outputFile");
