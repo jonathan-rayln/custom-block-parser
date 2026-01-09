@@ -3,6 +3,12 @@
     "description": "Parses .csv output for Target custom blocks into a Custom Block Planner worksheet for Excel.",
     "type": "library",
     "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Michael Morales",
+            "email": "michael.morales@target.com"
+        }
+    ],
     "autoload": {
         "files": [
             "App/Support/helpers.php"
@@ -14,17 +20,11 @@
     },
     "require": {
         "php": "^8.2",
+        "ext-fileinfo": "*",
         "phpoffice/phpspreadsheet": "^5.3",
-        "ext-readline": "*",
         "twig/twig": "^3.0"
     },
-    "authors": [
-        {
-            "name": "Michael Morales",
-            "email": "michael.morales@target.com"
-        }
-    ],
-    "require-dev": {
-        "symfony/var-dumper": "^8.0"
+    "config": {
+        "sort-packages": true
     }
 }
