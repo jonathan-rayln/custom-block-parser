@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Custom Block Planner Generator</title>
+    <link rel="stylesheet" href="https://classless.de/classless.css">
+</head>
+<body>
+
+<h1>Custom Block Planner Generator</h1>
+
+<p class="py-1 my-1">
+    This tool will convert the output from your <code>Inbound Trailer Dashboard -> Custom Block</code> report into a
+    Custom Block
+    Planner template.
+</p>
+
+<form action="/" method="post" enctype="multipart/form-data">
+    <fieldset>
+        <legend>Source File</legend>
+
+        <div class="row">
+            <div class="col">
+                <input type="file" id="file" name="file">
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset id="forms__checkbox">
+        <legend>Checkboxes and Radiobuttons</legend>
+        <div class="row">
+            <div class="col">
+                <h4>Checkboxes</h4>
+                <input id="checkbox1" name="checkbox" type="checkbox" checked="checked">
+                <label for="checkbox1">Checkbox A</label><br>
+                <input id="checkbox2" name="checkbox" type="checkbox">
+                <label for="checkbox2">Checkbox B</label><br>
+                <input id="checkbox3" name="checkbox" type="checkbox">
+                <label for="checkbox3">Checkbox C</label>
+            </div>
+            <div class="col">
+                <h4>Radio buttons</h4>
+                <input id="radio1" name="radio" type="radio" checked="checked">
+                <label for="radio1">Radio Button 1</label><br>
+                <input id="radio2" name="radio" type="radio">
+                <label for="radio2">Radio Button 2</label><br>
+                <input id="radio3" name="radio" type="radio">
+                <label for="radio3">Radio Button 3</label>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset id="forms__action">
+        <legend>Buttons</legend>
+        <button type="submit">SUBMIT</button>
+    </fieldset>
+</form>
+</body>
+</html>
