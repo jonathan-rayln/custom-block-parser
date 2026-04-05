@@ -11,23 +11,23 @@ final class PlannerBuilder
         $grouped = [];
 
         foreach ($rows as $row) {
-            $number = $this->number($row[4]);
-            $name = $this->name($row[4]);
+            $number = $this->number($row[1]);
+            $name = $this->name($row[1]);
 
             $key = "$number|$name";
 
             $grouped[$key]['number'] = $number;
             $grouped[$key]['name'] = $name;
-            $grouped[$key]['aisles'][] = $row[5];
+            $grouped[$key]['aisles'][] = $row[2];
         }
 
         return array_map(
             fn($g) => new CustomBlock(
                 $g['number'],
                 $g['name'],
-                $this->aisles->build($g['aisles'])
+                $this->aisles->build($g['aisles']),
             ),
-            $grouped
+            $grouped,
         );
     }
 

@@ -15,7 +15,9 @@ final class AisleRangeBuilder
             $byPrefix[$m[1]][] = (int) $m[2];
         }
 
-        uksort($byPrefix, fn($a, $b) => strlen($a) === strlen($b) ? strcmp($a, $b) : strlen($a) <=> strlen($b)
+        uksort(
+            $byPrefix,
+            fn($a, $b) => strlen($a) === strlen($b) ? strcmp($a, $b) : strlen($a) <=> strlen($b),
         );
 
         $ranges = [];
