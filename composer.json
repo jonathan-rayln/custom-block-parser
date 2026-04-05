@@ -2,7 +2,7 @@
     "name": "michaelmorales/tgt-cb-parser",
     "description": "Parses .csv output for Target custom blocks into a Custom Block Planner worksheet for Excel.",
     "type": "library",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "authors": [
         {
             "name": "Michael Morales",

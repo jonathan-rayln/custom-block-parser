@@ -28,10 +28,14 @@ final class CliUI
     {
         $prompt = sprintf(
             'Source .csv file (<relative/path/to/filename.csv>)%s: ',
-            $default ? " [\033[33m$default\033[39m]" : ''
+            $default ? " [\033[33m$default\033[39m]" : '',
         );
 
-        $input = basename(readline($prompt) ?: $default);
+        echo $prompt;
+
+        $input = trim(fgets(STDIN));
+        $input = $input !== '' ? $input : $default;
+        $input = basename($input);
 
         if (!file_exists($input)) {
             echo $this->nl, "\033[41m Error: No file found at $input \033[49m", $this->nl;
@@ -43,7 +47,9 @@ final class CliUI
 
     public function confirmOrAbort(string $message): void
     {
-        $response = strtolower(trim(readline($message . ' ')));
+        echo $message . ' ';
+
+        $response = strtolower(trim(fgets(STDIN)));
 
         if (!in_array($response, ['', 'y', 'yes'], true)) {
             exit($this->nl . "\033[41m Command aborted \033[49m" . $this->nl);
