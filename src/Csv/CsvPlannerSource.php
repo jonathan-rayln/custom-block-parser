@@ -14,7 +14,7 @@ final class CsvPlannerSource
         $f = fopen($this->path, 'r');
 
         while (($row = fgetcsv($f, 0, ",", "\"", "\\")) !== false) {
-            if ($row[0] === 'R200') {
+            if (isset($row[1]) && preg_match('/^[1-9]\d?\s-\s/', $row[1])) {
                 $rows[] = $row;
             }
 
