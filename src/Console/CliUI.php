@@ -13,11 +13,13 @@ final class CliUI
 
     public function header(string $title): void
     {
-        $line = "\033[44m" . str_repeat(' ', strlen($title) + 6) . "\033[49m";
+        $bgRed = "\033[48;5;1m\033[30m";
+
+        $line = $bgRed . str_repeat(' ', strlen($title) + 6) . "\033[0m";
 
         echo $this->nl,
         $line, $this->nl,
-        "\033[44m   $title   \033[49m", $this->nl,
+        "$bgRed   $title   \033[0m", $this->nl,
         $line, $this->nl, $this->nl,
         "This tool will generate a Custom Block Planner spreadsheet based on a CSV file.",
         $this->nl, $this->nl,
@@ -72,24 +74,24 @@ final class CliUI
 
 Target Custom Block Planner Generator
 
-Usage:
+\e[33mUsage:\033[0m
   php bin/generate [source.csv] [options]
 
-Options:
-  -h, --help             Show this help message
-  --no-confirm           Skip confirmation prompt
-  --output=FILE.xlsx     Specify output file name
+\e[33mOptions:\033[0m
+  \e[32m-h, --help\033[0m             Show this help message
+  \e[32m--no-confirm\033[0m           Skip confirmation prompt
+  \e[32m--output=FILE.xlsx\033[0m     Specify output file name
 
-Arguments:
-  source.csv             Optional path to CSV file.
+\e[33mArguments:\033[0m
+  \e[32msource.csv\033[0m             Optional path to CSV file.
                          If omitted, you will be prompted.
 
-Description:
+\e[33mDescription:\033[0m
   Generates a Custom Block Planner Excel (.xlsx) file from
   a CSV export. By default, the output file will use the
   same base name as the input CSV.
 
-Examples:
+\e[33mExamples:\033[0m
   php bin/generate export.csv
   php bin/generate export.csv --no-confirm
   php bin/generate export.csv --output=planner.xlsx
